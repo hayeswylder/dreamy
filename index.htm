@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dream Lavenders</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================
+       ROOT VARIABLES
+    ========================================== */
+    :root{
+      --lavender:#b799ff;
+      --soft-lilac:#d8c4ff;
+      --pastel-purple:#cdb4ff;
+      --cream:#fffafc;
+      --soft-pink:#ffd6e7;
+      --deep-purple:#6f42c1;
+      --glass:rgba(255,255,255,0.12);
+      --border:rgba(255,255,255,0.25);
+      --shadow:0 8px 32px rgba(111,66,193,0.25);
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:linear-gradient(180deg,#fdf8ff 0%,#f5ebff 40%,#fffafc 100%);
+      color:#4d3b63;
+      overflow-x:hidden;
+      position:relative;
+    }
+
+    h1,h2,h3{
+      font-family:'Playfair Display',serif;
+      font-weight:700;
+    }
+
+    section{
+      padding:100px 8%;
+      position:relative;
+      z-index:2;
+    }
+
+    /* =========================================
+       DREAMY BACKGROUND
+    ========================================== */
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:
+      radial-gradient(circle at top left, rgba(183,153,255,.35), transparent 30%),
+      radial-gradient(circle at bottom right, rgba(255,214,231,.3), transparent 30%),
+      radial-gradient(circle at center, rgba(205,180,255,.15), transparent 50%);
+      z-index:-2;
+      animation:bgMove 15s ease infinite alternate;
+    }
+
+    @keyframes bgMove{
+      0%{transform:scale(1);}
+      100%{transform:scale(1.08);}
+    }
+
+    /* Floating blurry circles */
+
+    .blur-circle{
+      position:absolute;
+      border-radius:50%;
+      filter:blur(60px);
+      opacity:.5;
+      z-index:-1;
+      animation:float 10s ease-in-out infinite;
+    }
+
+    .circle1{
+      width:300px;
+      height:300px;
+      background:var(--lavender);
+      top:-100px;
+      left:-100px;
+    }
+
+    .circle2{
+      width:250px;
+      height:250px;
+      background:var(--soft-pink);
+      bottom:0;
+      right:-80px;
+    }
+
+    @keyframes float{
+      0%,100%{transform:translateY(0px);}
+      50%{transform:translateY(-25px);}
+    }
+
+    /* =========================================
+       PARTICLES
+    ========================================== */
+
+    .particles span{
+      position:absolute;
+      width:4px;
+      height:4px;
+      background:white;
+      border-radius:50%;
+      box-shadow:0 0 10px white;
+      animation:particles 12s linear infinite;
+      opacity:.7;
+    }
+
+    @keyframes particles{
+      0%{
+        transform:translateY(0) scale(1);
+        opacity:0;
+      }
+      50%{
+        opacity:1;
+      }
+      100%{
+        transform:translateY(-100vh) scale(0);
+        opacity:0;
+      }
+    }
+
+    /* =========================================
+       NAVBAR
+    ========================================== */
+
+    nav{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      backdrop-filter:blur(14px);
+      background:rgba(255,255,255,0.1);
+      border-bottom:1px solid rgba(255,255,255,0.15);
+      z-index:1000;
+    }
+
+    nav h2{
+      color:var(--deep-purple);
+      font-size:1.5rem;
+    }
+
+    nav ul{
+      display:flex;
+      gap:25px;
+      list-style:none;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:#5f4a7c;
+      font-weight:500;
+      transition:.3s;
+    }
+
+    nav a:hover{
+      color:var(--lavender);
+    }
+
+    /* =========================================
+       HERO SECTION
+    ========================================== */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero-content{
+      max-width:850px;
+      z-index:2;
+      animation:fadeUp 1.2s ease;
+    }
+
+    .hero h1{
+      font-size:5rem;
+      color:var(--deep-purple);
+      line-height:1.1;
+      text-shadow:0 0 25px rgba(183,153,255,.4);
+    }
+
+    .hero p{
+      margin-top:20px;
+      font-size:1.2rem;
+      color:#6f5d88;
+      line-height:1.8;
+    }
+
+    .hero-btn{
+      margin-top:35px;
+      padding:16px 38px;
+      border:none;
+      border-radius:999px;
+      background:linear-gradient(135deg,var(--lavender),var(--deep-purple));
+      color:white;
+      font-size:1rem;
+      cursor:pointer;
+      transition:.4s ease;
+      box-shadow:0 0 25px rgba(183,153,255,.5);
+    }
+
+    .hero-btn:hover{
+      transform:translateY(-5px) scale(1.04);
+      box-shadow:0 0 40px rgba(183,153,255,.8);
+    }
+
+    /* Animated dreamy waves */
+
+    .wave{
+      position:absolute;
+      width:150%;
+      height:300px;
+      background:rgba(255,255,255,0.08);
+      border-radius:45%;
+      bottom:-180px;
+      left:-20%;
+      animation:wave 18s linear infinite;
+      backdrop-filter:blur(20px);
+    }
+
+    .wave2{
+      animation-duration:25s;
+      opacity:.5;
+    }
+
+    @keyframes wave{
+      0%{transform:rotate(0deg);}
+      100%{transform:rotate(360deg);}
+    }
+
+    /* =========================================
+       GLASS CARD
+    ========================================== */
+
+    .glass{
+      background:var(--glass);
+      border:1px solid var(--border);
+      backdrop-filter:blur(18px);
+      box-shadow:var(--shadow);
+      border-radius:28px;
+    }
+
+    /* =========================================
+       ABOUT SECTION
+    ========================================== */
+
+    .about{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:40px;
+      align-items:center;
+    }
+
+    .about-card{
+      padding:40px;
+      transition:.4s;
+    }
+
+    .about-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .section-title{
+      font-size:3rem;
+      margin-bottom:20px;
+      color:var(--deep-purple);
+    }
+
+    .about p{
+      line-height:1.9;
+      color:#66547d;
+    }
+
+    .about-decoration{
+      height:350px;
+      border-radius:30px;
+      background:
+      linear-gradient(rgba(255,255,255,.1),rgba(255,255,255,.05)),
+      url('https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=1200&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .about-decoration::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(to top, rgba(111,66,193,.35), transparent);
+    }
+
+    /* =========================================
+       PRODUCTS
+    ========================================== */
+
+    .products-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+      margin-top:50px;
+    }
+
+    .product-card{
+      padding:30px;
+      position:relative;
+      overflow:hidden;
+      transition:.4s ease;
+    }
+
+    .product-card:hover{
+      transform:translateY(-12px);
+      box-shadow:0 0 40px rgba(183,153,255,.4);
+    }
+
+    .product-card::before{
+      content:"";
+      position:absolute;
+      width:200px;
+      height:200px;
+      background:rgba(255,255,255,.1);
+      border-radius:50%;
+      top:-80px;
+      right:-80px;
+    }
+
+    .product-icon{
+      font-size:2.5rem;
+      margin-bottom:20px;
+    }
+
+    .product-card h3{
+      margin-bottom:12px;
+      color:var(--deep-purple);
+    }
+
+    /* =========================================
+       GALLERY
+    ========================================== */
+
+    .gallery-grid{
+      columns:3 250px;
+      column-gap:20px;
+      margin-top:50px;
+    }
+
+    .gallery-grid img{
+      width:100%;
+      margin-bottom:20px;
+      border-radius:24px;
+      transition:.4s;
+      box-shadow:var(--shadow);
+    }
+
+    .gallery-grid img:hover{
+      transform:scale(1.03);
+    }
+
+    /* =========================================
+       TESTIMONIALS
+    ========================================== */
+
+    .testimonials{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:25px;
+      margin-top:50px;
+    }
+
+    .testimonial{
+      padding:30px;
+      transition:.4s;
+    }
+
+    .testimonial:hover{
+      transform:translateY(-8px);
+    }
+
+    .testimonial p{
+      line-height:1.8;
+      color:#5f4c79;
+    }
+
+    .testimonial h4{
+      margin-top:18px;
+      color:var(--deep-purple);
+    }
+
+    /* =========================================
+       NEWSLETTER
+    ========================================== */
+
+    .newsletter{
+      text-align:center;
+      padding:80px 8%;
+    }
+
+    .newsletter-box{
+      max-width:800px;
+      margin:auto;
+      padding:60px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .newsletter-box h2{
+      font-size:3rem;
+      color:var(--deep-purple);
+      margin-bottom:20px;
+    }
+
+    .newsletter-form{
+      display:flex;
+      gap:15px;
+      margin-top:35px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+
+    .newsletter-form input{
+      padding:18px 20px;
+      border:none;
+      border-radius:999px;
+      width:320px;
+      outline:none;
+      background:rgba(255,255,255,.7);
+      backdrop-filter:blur(12px);
+    }
+
+    .newsletter-form button{
+      padding:18px 30px;
+      border:none;
+      border-radius:999px;
+      background:linear-gradient(135deg,var(--lavender),var(--deep-purple));
+      color:white;
+      cursor:pointer;
+      box-shadow:0 0 25px rgba(183,153,255,.4);
+      transition:.3s;
+    }
+
+    .newsletter-form button:hover{
+      transform:translateY(-5px);
+    }
+
+    /* =========================================
+       FOOTER
+    ========================================== */
+
+    footer{
+      padding:60px 8%;
+      background:linear-gradient(135deg,#e8dbff,#fff7fb);
+      text-align:center;
+      border-top:1px solid rgba(255,255,255,.3);
+    }
+
+    .footer-links{
+      display:flex;
+      justify-content:center;
+      gap:25px;
+      flex-wrap:wrap;
+      margin:20px 0;
+    }
+
+    .footer-links a{
+      text-decoration:none;
+      color:#6d5a86;
+      transition:.3s;
+    }
+
+    .footer-links a:hover{
+      color:var(--deep-purple);
+    }
+
+    .socials{
+      display:flex;
+      justify-content:center;
+      gap:18px;
+      margin-top:15px;
+    }
+
+    .socials span{
+      width:45px;
+      height:45px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:rgba(255,255,255,.5);
+      backdrop-filter:blur(10px);
+      cursor:pointer;
+      transition:.3s;
+      box-shadow:var(--shadow);
+    }
+
+    .socials span:hover{
+      transform:translateY(-5px);
+    }
+
+    .quote{
+      margin-top:25px;
+      font-style:italic;
+      color:#806f95;
+    }
+
+    /* =========================================
+       SCROLL ANIMATION
+    ========================================== */
+
+    .reveal{
+      opacity:0;
+      transform:translateY(40px);
+      transition:all 1s ease;
+    }
+
+    .reveal.active{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* =========================================
+       CUSTOM CURSOR GLOW
+    ========================================== */
+
+    .cursor-glow{
+      position:fixed;
+      width:250px;
+      height:250px;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(183,153,255,.2), transparent 70%);
+      pointer-events:none;
+      transform:translate(-50%,-50%);
+      z-index:999;
+      mix-blend-mode:screen;
+    }
+
+    /* =========================================
+       RESPONSIVE
+    ========================================== */
+
+    @media(max-width:768px){
+
+      nav{
+        padding:18px 6%;
+      }
+
+      nav ul{
+        display:none;
+      }
+
+      .hero h1{
+        font-size:3.2rem;
+      }
+
+      .section-title{
+        font-size:2.3rem;
+      }
+
+      .newsletter-box{
+        padding:40px 25px;
+      }
+
+      .newsletter-box h2{
+        font-size:2.2rem;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- =========================================
+       CURSOR GLOW
+  ========================================== -->
+  <div class="cursor-glow"></div>
+
+  <!-- Floating background circles -->
+  <div class="blur-circle circle1"></div>
+  <div class="blur-circle circle2"></div>
+
+  <!-- =========================================
+       PARTICLES
+  ========================================== -->
+  <div class="particles">
+    <span style="left:10%; animation-delay:0s;"></span>
+    <span style="left:20%; animation-delay:2s;"></span>
+    <span style="left:30%; animation-delay:4s;"></span>
+    <span style="left:40%; animation-delay:1s;"></span>
+    <span style="left:50%; animation-delay:5s;"></span>
+    <span style="left:60%; animation-delay:3s;"></span>
+    <span style="left:70%; animation-delay:7s;"></span>
+    <span style="left:80%; animation-delay:6s;"></span>
+    <span style="left:90%; animation-delay:8s;"></span>
+  </div>
+
+  <!-- =========================================
+       NAVIGATION
+  ========================================== -->
+  <nav>
+    <h2>Dream Lavenders</h2>
+
+    <ul>
+      <li><a href="#about">about</a></li>
+      <li><a href="#products">collection</a></li>
+      <li><a href="#gallery">gallery</a></li>
+      <li><a href="#reviews">reviews</a></li>
+      <li><a href="#newsletter">newsletter</a></li>
+    </ul>
+  </nav>
+
+  <!-- =========================================
+       HERO SECTION
+  ========================================== -->
+  <section class="hero">
+
+    <div class="wave"></div>
+    <div class="wave wave2"></div>
+
+    <div class="hero-content">
+      <h1>Dream Lavenders</h1>
+
+      <p>
+        where dreams bloom softly —
+        wrapped in lavender skies, glowing clouds,
+        peaceful romance, and midnight serenity.
+      </p>
+
+      <button class="hero-btn">enter the dream</button>
+    </div>
+  </section>
+
+  <!-- =========================================
+       ABOUT SECTION
+  ========================================== -->
+  <section id="about" class="about reveal">
+
+    <div class="about-card glass">
+      <h2 class="section-title">softness you can feel</h2>
+
+      <p>
+        Dream Lavenders was created as a peaceful little escape —
+        a place where comfort, creativity, warmth, and dreamy aesthetics
+        bloom together. Inspired by lavender fields under moonlight,
+        cozy late-night journaling, delicate candles, soft fabrics,
+        and quiet moments of healing, every piece is designed to feel
+        emotionally comforting and beautifully gentle.
+      </p>
+    </div>
+
+    <div class="about-decoration"></div>
+
+  </section>
+
+  <!-- =========================================
+       PRODUCTS SECTION
+  ========================================== -->
+  <section id="products" class="reveal">
+
+    <h2 class="section-title" style="text-align:center;">
+      featured collection
+    </h2>
+
+    <div class="products-grid">
+
+      <div class="product-card glass">
+        <div class="product-icon">🕯</div>
+        <h3>lavender dream candle</h3>
+        <p>
+          warm glowing comfort with soft floral notes and dreamy midnight calm.
+        </p>
+      </div>
+
+      <div class="product-card glass">
+        <div class="product-icon">🌙</div>
+        <h3>moonlit lavender perfume</h3>
+        <p>
+          delicate lavender blended with soft vanilla clouds and night bloom.
+        </p>
+      </div>
+
+      <div class="product-card glass">
+        <div class="product-icon">☁</div>
+        <h3>cloud bloom pillow mist</h3>
+        <p>
+          a calming sleep mist inspired by floating clouds and peaceful skies.
+        </p>
+      </div>
+
+      <div class="product-card glass">
+        <div class="product-icon">📖</div>
+        <h3>dreamy lavender journal</h3>
+        <p>
+          designed for soft thoughts, poetry, healing, and quiet midnight dreams.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- =========================================
+       GALLERY SECTION
+  ========================================== -->
+  <section id="gallery" class="reveal">
+
+    <h2 class="section-title" style="text-align:center;">
+      dreamy gallery
+    </h2>
+
+    <div class="gallery-grid">
+
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop" alt="">
+      <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=1200&auto=format&fit=crop" alt="">
+      <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=1200&auto=format&fit=crop" alt="">
+      <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?q=80&w=1200&auto=format&fit=crop" alt="">
+      <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=1200&auto=format&fit=crop" alt="">
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop" alt="">
+
+    </div>
+
+  </section>
+
+  <!-- =========================================
+       TESTIMONIALS
+  ========================================== -->
+  <section id="reviews" class="reveal">
+
+    <h2 class="section-title" style="text-align:center;">
+      soft words from dreamers
+    </h2>
+
+    <div class="testimonials">
+
+      <div class="testimonial glass">
+        <p>
+          “everything feels so comforting and cinematic.
+          the candle honestly made my room feel like a soft dream.”
+        </p>
+
+        <h4>— aria</h4>
+      </div>
+
+      <div class="testimonial glass">
+        <p>
+          “Dream Lavenders feels like a peaceful midnight playlist
+          turned into a beautiful lifestyle brand.”
+        </p>
+
+        <h4>— selene</h4>
+      </div>
+
+      <div class="testimonial glass">
+        <p>
+          “the entire aesthetic is calming, luxurious,
+          and emotionally warm in the best way possible.”
+        </p>
+
+        <h4>— luna</h4>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- =========================================
+       NEWSLETTER
+  ========================================== -->
+  <section id="newsletter" class="newsletter reveal">
+
+    <div class="newsletter-box glass">
+
+      <h2>stay inside the dream</h2>
+
+      <p>
+        receive soft updates, dreamy collections,
+        lavender notes, and peaceful inspiration.
+      </p>
+
+      <div class="newsletter-form">
+        <input type="email" placeholder="enter your email softly...">
+        <button>subscribe</button>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- =========================================
+       FOOTER
+  ========================================== -->
+  <footer>
+
+    <h2>Dream Lavenders</h2>
+
+    <div class="footer-links">
+      <a href="#">home</a>
+      <a href="#">collection</a>
+      <a href="#">gallery</a>
+      <a href="#">contact</a>
+    </div>
+
+    <div class="socials">
+      <span>✦</span>
+      <span>☾</span>
+      <span>♡</span>
+    </div>
+
+    <p class="quote">
+      “soft things still hold the deepest magic.”
+    </p>
+
+    <p style="margin-top:25px; color:#8d7aa5;">
+      © 2026 Dream Lavenders — all rights reserved.
+    </p>
+
+  </footer>
+
+  <!-- =========================================
+       JAVASCRIPT
+  ========================================== -->
+  <script>
+
+    // =========================================
+    // REVEAL ON SCROLL
+    // =========================================
+
+    const reveals = document.querySelectorAll(".reveal");
+
+    function revealOnScroll(){
+      reveals.forEach((el)=>{
+        const windowHeight = window.innerHeight;
+        const top = el.getBoundingClientRect().top;
+
+        if(top < windowHeight - 100){
+          el.classList.add("active");
+        }
+      });
+    }
+
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll();
+
+    // =========================================
+    // CURSOR GLOW EFFECT
+    // =========================================
+
+    const glow = document.querySelector(".cursor-glow");
+
+    document.addEventListener("mousemove",(e)=>{
+      glow.style.left = e.clientX + "px";
+      glow.style.top = e.clientY + "px";
+    });
+
+  </script>
+
+</body>
+</html>
